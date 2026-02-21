@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Derecho Administrativo · IVASPE BS62</title>
+    <style>
+        /* === RESET Y FUENTES === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f0f2f5;
+            padding: 16px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 950px;
+            width: 100%;
+            background: white;
+            border-radius: 36px 36px 28px 28px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            padding: 28px 22px;
+            border-top: 8px solid #2e7d5e;
+        }
+        /* === CABECERA === */
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #1e4a3b;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+        .badge {
+            background: linear-gradient(145deg, #2e7d5e, #1e5a43);
+            color: white;
+            padding: 14px 22px;
+            border-radius: 60px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 8px;
+            box-shadow: 0 6px 0 #12382b;
+        }
+        .progreso-card {
+            background: #ecf3ef;
+            padding: 20px;
+            border-radius: 30px;
+            margin: 25px 0 20px;
+            border: 1px solid #c0d6ce;
+        }
+        .progreso-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: #1e4a3b;
+            margin-bottom: 10px;
+        }
+        .barra-fondo {
+            background: #cbd9d3;
+            height: 16px;
+            border-radius: 40px;
+            overflow: hidden;
+        }
+        .barra-llena {
+            background: #2b7a4b;
+            height: 16px;
+            width: 0%;
+            border-radius: 40px;
+            transition: width 0.35s;
+        }
+        /* === TARJETAS DE PREGUNTA === */
+        .question-box {
+            background: white;
+            border: 1.5px solid #d0e0da;
+            border-radius: 28px;
+            padding: 24px 22px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.02);
+        }
+        .q-header {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 20px;
+            background: #e6f0ec;
+            padding: 12px 18px;
+            border-radius: 40px;
+        }
+        .q-num {
+            background: #2e7d5e;
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-right: 18px;
+            flex-shrink: 0;
+        }
+        .q-text {
+            font-weight: 700;
+            font-size: 1.08rem;
+            color: #1e3a31;
+        }
+        .opciones {
+            margin-left: 12px;
+        }
+        .opcion {
+            display: flex;
+            align-items: baseline;
+            background: #f9fbfa;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            border-radius: 22px;
+            border: 1.5px solid transparent;
+            transition: 0.15s;
+            cursor: pointer;
+        }
+        .opcion:hover {
+            background: #e0f0e9;
+            border-color: #8fb5a8;
+        }
+        .opcion.selected {
+            background: #d4eae2;
+            border: 2.2px solid #2e7d5e;
+        }
+        .opcion input[type="radio"] {
+            margin-right: 18px;
+            transform: scale(1.25);
+            accent-color: #2e7d5e;
+            flex-shrink: 0;
+        }
+        .option-text {
+            font-size: 1rem;
+            color: #1e3a33;
+            line-height: 1.45;
+        }
+        /* === BOTONES GRANDES TÁCTILES === */
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 40px 0 20px;
+        }
+        .btn {
+            border: none;
+            padding: 18px 25px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: white;
+            border: 2px solid transparent;
+            transition: 0.2s;
+            flex: 1 1 200px;
+            cursor: pointer;
+        }
+        .btn-corregir {
+            background: #1f8a5c;
+            color: white;
+            box-shadow: 0 7px 0 #0f5132;
+        }
+        .btn-corregir:active { transform: translateY(4px); box-shadow: 0 3px 0 #0f5132; }
+        .btn-revisar {
+            background: #2e7d5e;
+            color: white;
+            box-shadow: 0 7px 0 #1e5a43;
+        }
+        .btn-revisar:active { transform: translateY(4px); box-shadow: 0 3px 0 #1e5a43; }
+        .btn-reiniciar {
+            background: #bc3b2b;
+            color: white;
+            box-shadow: 0 7px 0 #75281e;
+        }
+        .btn-reiniciar:active { transform: translateY(4px); box-shadow: 0 3px 0 #75281e; }
+
+        /* === PANEL DE RESULTADOS === */
+        .resultados {
+            background: #fefdf6;
+            border-left: 12px solid #2e7d5e;
+            border-radius: 28px;
+            padding: 28px 22px;
+            margin-top: 30px;
+            display: none;
+        }
+        .puntuacion {
+            background: #2e7d5e;
+            color: white;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-weight: 700;
+        }
+        .puntuacion span {
+            font-size: 3.5rem;
+            line-height: 1;
+        }
+        .review-item {
+            background: white;
+            border-radius: 22px;
+            padding: 22px;
+            margin-top: 20px;
+            border-left: 8px solid;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+        }
+        .review-correct { border-left-color: #2b7a4b; background: #ebfff1; }
+        .review-incorrect { border-left-color: #c23b2b; background: #ffeceb; }
+        .review-unanswered { border-left-color: #d18a2c; background: #fff5e2; }
+        .correct { color: #1f8a5c; font-weight: 700; }
+        .incorrect { color: #bc3b2b; font-weight: 700; }
+        .unanswered { color: #b36b1e; font-weight: 700; }
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #5e727c;
+            border-top: 1px solid #c0d6ce;
+            padding-top: 20px;
+            font-size: 0.95rem;
+        }
+        /* === MÓVIL EXTRA === */
+        @media (max-width: 550px) {
+            .container { padding: 20px 14px; }
+            .q-num { width: 40px; height: 40px; font-size: 1.25rem; }
+            .opcion { padding: 14px; }
+            .btn { font-size: 1rem; padding: 16px 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- CABECERA -->
+    <div style="text-align: center;">
+        <h1>⚖️ IVASPE 62</h1>
+        <div class="badge">DERECHO ADMINISTRATIVO · 60 PREGUNTAS</div>
+    </div>
+
+    <!-- BARRA DE PROGRESO -->
+    <div class="progreso-card">
+        <div class="progreso-header">
+            <span id="respondidas">0</span> / 60 contestadas
+            <span id="porcentaje">0%</span>
+        </div>
+        <div class="barra-fondo">
+            <div class="barra-llena" id="barraProgreso"></div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR DE PREGUNTAS (se genera con JS) -->
+    <div id="listaPreguntas"></div>
+
+    <!-- BOTONES PRINCIPALES -->
+    <div class="acciones">
+        <button class="btn btn-corregir" id="btnCorregir">✅ CORREGIR</button>
+        <button class="btn btn-revisar" id="btnRevisar">🔍 VER RESPUESTAS</button>
+        <button class="btn btn-reiniciar" id="btnReiniciar">🔄 REINICIAR</button>
+    </div>
+
+    <!-- PANEL DE RESULTADOS Y REVISIÓN -->
+    <div class="resultados" id="panelResultados">
+        <div class="puntuacion">
+            <span id="aciertosNum">0</span>
+            <span style="font-size:1.3rem;">/60</span>
+        </div>
+        <div id="revisionHTML"></div>
+    </div>
+
+    <footer>
+        <p>📘 Derecho Administrativo · 1er Parcial · Basado en negritas del documento oficial</p>
+    </footer>
+</div>
+
+<script>
+    // -------------------------------------------------------------
+    //  BASE DE DATOS: 60 PREGUNTAS DE DERECHO ADMINISTRATIVO (DA)
+    //  RESPUESTA CORRECTA = LA QUE APARECE EN NEGRITA EN EL TEXTO
+    // -------------------------------------------------------------
+    const preguntas = [
+        {
+            id: "DA1",
+            texto: "1. El Derecho administrativo regula:",
+            opciones: [
+                "a) Las relaciones entre particulares.",
+                "b) Las relaciones del Estado con otros Estados.",
+                "c) Es un derecho privado.",
+                "d) La actuación de las administraciones públicas."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DA2",
+            texto: "2. La vinculación positiva de las administraciones a la ley significa:",
+            opciones: [
+                "a) Que lo que no está prohibido está permitido.",
+                "b) Que las administraciones pueden hacer todo lo que está en la ley de presupuestos.",
+                "c) Que es positivo que la ley se aplique sin llegar al castigo penal.",
+                "d) Que las administraciones solo pueden hacer lo que la ley les atribuye expresamente."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DA3",
+            texto: "3. La autotutela administrativa significa:",
+            opciones: [
+                "a) Que la administración no está sujeta al control de los tribunales cuando se autotutela.",
+                "b) Que la administración puede ejecutar por sí misma sus resoluciones y actos.",
+                "c) Que los ciudadanos pueden pedir la tutela de la administración cuando están en dificultades.",
+                "d) Que la administración debe tutelar los incapaces."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DA4",
+            texto: "4. La sanción de privación de libertad:",
+            opciones: [
+                "a) En el ámbito de la administración solo la puede imponer el gobierno de la nación.",
+                "b) La administración civil no la puede imponer en ningún caso.",
+                "c) La administración civil solo la puede imponer de manera subsidiaria para el caso de incumplimiento de la sanción principal.",
+                "d) Ninguna de las anteriores es cierta."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DA5",
+            texto: "5. Las ordenanzas municipales:",
+            opciones: [
+                "a) Son competencia del pleno municipal y tienen carácter reglamentario.",
+                "b) Pueden ser delegadas.",
+                "c) Son competencia del alcalde.",
+                "d) Son competencia de los concejales encargados del servicio que regulen."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DA6",
+            texto: "6. El documento suscrito por un interesado en el que este manifiesta, bajo su responsabilidad, que cumple con los requisitos establecidos en la norma vigente para obtener el reconocimiento de un derecho o facultad o para su ejercicio, que dispone de la documentación que así lo acredita, que la pondrá a disposición de la administración cuando le sea requerida y que se compromete a mantener el cumplimiento de las anteriores obligaciones durante el tiempo inherente a dicho reconocimiento o ejercicio es:",
+            opciones: [
+                "a) Una licencia administrativa.",
+                "b) Una declaración responsable.",
+                "c) Una comunicación previa.",
+                "d) Una declaración jurada."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DA7",
+            texto: "7. Las potestades administrativas:",
+            opciones: [
+                "a) Son poderes o facultades que el ordenamiento jurídico reconoce a la administración.",
+                "b) Se justifican en el interés general que persigue la administración.",
+                "c) Están sometidas al control judicial.",
+                "d) Todas las anteriores son ciertas."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DA8",
+            texto: "8. ¿Cuál de las siguientes características no es propia del reglamento?",
+            opciones: [
+                "a) Tiene rango inferior a la Ley.",
+                "b) Emana del poder ejecutivo.",
+                "c) No es susceptible de control judicial.",
+                "d) Tiene alcance general."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DA9",
+            texto: "9. No forman parte de las fuerzas y cuerpos de seguridad:",
+            opciones: [
+                "a) Las fuerzas armadas.",
+                "b) El cuerpo nacional de policía.",
+                "c) La guardia civil.",
+                "d) Los mossos d'esquadra."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DA10",
+            texto: "10. Entre las potestades administrativas se destacan:",
+            opciones: [
+                "a) La sancionadora.",
+                "b) La reglamentaria.",
+                "c) La expropiatoria.",
+                "d) Todas las respuestas son correctas."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DA11",
+            texto: "11. Cuando el procedimiento sirva al ejercicio de potestades sancionadoras o de intervención que puedan producir efectos desfavorables o de gravamen, los efectos del silencio administrativo:",
+            opciones: [
+                "a) Son positivos.",
+                "b) Son negativos.",
+                "c) No conllevan ninguna consecuencia administrativa.",
+                "d) Conllevará a la caducidad del procedimiento y archivo de las actuaciones."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DA12",
+            texto: "12. El Reglamento, respecto de la Ley:",
+            opciones: [
+                "a) Posee rango superior.",
+                "b) No responde jerárquicamente.",
+                "c) Posee rango inferior.",
+                "d) Opera jerárquicamente en un mismo plano."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DA13",
+            texto: "13. El principio de legalidad (Art. 9.3 C.E.):",
+            opciones: [
+                "a) No está reconocido expresamente en la Constitución.",
+                "b) Solo vincula al poder judicial.",
+                "c) Es un principio que se desarrolla sólo mediante leyes.",
+                "d) Es el sometimiento del poder al imperio de la Ley."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DA14",
+            texto: "14. Las potestades administrativas implican:",
+            opciones: [
+                "a) Que el control jurisdiccional habitual de los actos administrativos lo hace la jurisdicción civil.",
+                "b) Que la ley no puede eliminar los poderes que tienen cada administración.",
+                "c) Que los ciudadanos tienen el poder de exigir a la administración.",
+                "d) Que la administración cuando actúa tiene privilegios frente a los particulares."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DA15",
+            texto: "15. Los principios de mérito y capacidad:",
+            opciones: [
+                "a) Sirven como cualquier otro para seleccionar a empleados públicos.",
+                "b) Se aplican a los funcionarios, pero no a los laborales.",
+                "c) El mérito es prevalente a la capacidad.",
+                "d) Están reconocidos expresamente en la Constitución Española."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DA16",
+            texto: "16. El acto administrativo:",
+            opciones: [
+                "a) Convoca a los titulares de derechos.",
+                "b) Debe ser motivado.",
+                "c) Se limita a señalar el órgano competente.",
+                "d) Puede indicar la fecha u omitirla."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DA17",
+            texto: "17. La falta de competencia funcional o jerárquica:",
+            opciones: [
+                "a) Causa de nulidad.",
+                "b) Causa la anulabilidad.",
+                "c) No puede ser convalidada.",
+                "d) Es indiferente."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DA18",
+            texto: "18. Artículo 14 Ley 39/2015. Señale la incorrecta:",
+            opciones: [
+                "a) Los empleados de las Administraciones Públicas en los trámites y actuaciones que realicen con ellas, en la forma en que se determine reglamentariamente por cada Administración.",
+                "b) Las entidades sin personalidad jurídica.",
+                "c) Quienes ejerzan una actividad profesional que requiera colegiación obligatoria para los trámites y actuaciones que realicen con las Administraciones Públicas en el ejercicio de dicha actividad profesional. En todo caso dentro de este colectivo se entenderán incluidos los notarios y registradores de la propiedad y mercantiles.",
+                "d) Quienes representen a un interesado que esté obligado a relacionarse electrónicamente."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DA19",
+            texto: "19. Los procedimientos se iniciarán de oficio por acuerdo del órgano competente:",
+            opciones: [
+                "a) Por propia iniciativa o como consecuencia de orden superior.",
+                "b) A petición razonada de otros órganos.",
+                "c) Por denuncia.",
+                "d) Todas son correctas."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DA20",
+            texto: "20. Artículo 63 de la Ley 39/2015 (seleccione la incorrecta):",
+            opciones: [
+                "a) Los procedimientos de naturaleza sancionadora se iniciarán siempre a petición de la persona interesada.",
+                "b) Los procedimientos de naturaleza sancionadora se iniciarán siempre de oficio por acuerdo del órgano competente.",
+                "c) Los procedimientos sancionadores establecerán la debida separación entre la fase instructora y sancionadora.",
+                "d) En ningún caso se podrá imponer sanción sin que se haya tramitado el oportuno procedimiento."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DA21",
+            texto: "21. Están obligados a relacionarse por medios electrónicos:",
+            opciones: [
+                "a) Las personas jurídicas.",
+                "b) Los colegiados.",
+                "c) Los funcionarios a los que se les determine reglamentariamente por la Administración.",
+                "d) Todas son correctas."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DA22",
+            texto: "22. Podrá incurrir en responsabilidad disciplinaria, además del autor de la falta, los siguientes:",
+            opciones: [
+                "a) Inducir.",
+                "b) Encubrir.",
+                "c) Superiores que toleran.",
+                "d) Todas son correctas."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DA23",
+            texto: "23. Un Real Decreto:",
+            opciones: [
+                "a) Puede restringir los derechos que los ciudadanos tienen reconocidos por la Ley.",
+                "b) Puede ser derogado por un acto administrativo si el acto lo dicta un órgano superior.",
+                "c) No le afecta el principio de jerarquía normativa.",
+                "d) Todas las anteriores son falsas."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DA24",
+            texto: "24. El procedimiento administrativo puede terminar:",
+            opciones: [
+                "a) Renuncia.",
+                "b) Desistimiento de la administración.",
+                "c) Resolución.",
+                "d) Anulación."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DA25",
+            texto: "25. En los procedimientos de impugnación de actos y disposiciones, el silencio administrativo:",
+            opciones: [
+                "a) Será positivo o estimatorio.",
+                "b) Será negativo o desestimatorio.",
+                "c) Conllevará la caducidad automática del procedimiento.",
+                "d) Suspenderá el cómputo de plazos."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DA26",
+            texto: "26. Si el escrito de iniciación tuviera algún defecto se requerirá a quien lo hubiere firmado para que subsane la falta en un plazo de:",
+            opciones: [
+                "a) 5 días.",
+                "b) 10 días.",
+                "c) 15 días.",
+                "d) 20 días."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DA27",
+            texto: "27. En los plazos por horas contarán:",
+            opciones: [
+                "a) Todas las horas naturales, incluidos festivos.",
+                "b) Solo las horas dentro del horario de oficina.",
+                "c) Todas las horas que forman un día hábil.",
+                "d) Únicamente las horas entre las 8:00 y las 15:00."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DA28",
+            texto: "28. En el procedimiento administrativo, los trámites que deban ser cumplimentados por los interesados deberán realizarse en el plazo de:",
+            opciones: [
+                "a) 3 días.",
+                "b) 5 días.",
+                "c) 10 días.",
+                "d) 15 días."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DA29",
+            texto: "29. Los plazos expresados por horas no podrán tener una duración superior a:",
+            opciones: [
+                "a) 12 horas.",
+                "b) 24 horas.",
+                "c) 48 horas.",
+                "d) 72 horas."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DA30",
+            texto: "30. Si la norma reguladora (Ley 39/2015) no fija plazo máximo de resolución expresa:",
+            opciones: [
+                "a) Será 1 mes.",
+                "b) Será 2 meses.",
+                "c) Será 3 meses.",
+                "d) Será 6 meses."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DA31",
+            texto: "31. ¿Cuál es la sanción máxima disciplinaria?",
+            opciones: [
+                "a) Apercibimiento.",
+                "b) Suspensión de funciones.",
+                "c) Traslado forzoso.",
+                "d) Separación del servicio."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DA32",
+            texto: "32. La iniciación por orden inferior es:",
+            opciones: [
+                "a) Correcta.",
+                "b) Obligatoria.",
+                "c) Incorrecta.",
+                "d) Discrecional."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DA33",
+            texto: "33. El procedimiento administrativo:",
+            opciones: [
+                "a) Solo se impulsa a instancia de parte.",
+                "b) Se impulsa de oficio en todos sus trámites.",
+                "c) Se impulsa únicamente por el órgano instructor.",
+                "d) Se impulsa solo si hay denuncia previa."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DA34",
+            texto: "34. El plazo para interponer el recurso de alzada es de:",
+            opciones: [
+                "a) 3 meses, salvo cuando fuera el acto expreso que es de 1 mes.",
+                "b) 1 mes, salvo cuando el acto no fuera expreso que es de 3 meses.",
+                "c) 10 días hábiles en todo caso.",
+                "d) 15 días naturales en todo caso."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DA35",
+            texto: "35. ¿Fuente típica del Derecho Administrativo?",
+            opciones: [
+                "a) La ley.",
+                "b) El reglamento.",
+                "c) La costumbre.",
+                "d) La jurisprudencia."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DA36",
+            texto: "36. Una de las siguientes características que se citan de los reglamentos es incorrecta:",
+            opciones: [
+                "a) Son disposiciones de naturaleza normativa.",
+                "b) Ha de emanar y proceder del poder legislativo.",
+                "c) Generalmente, complementan a la ley.",
+                "d) Las opciones a) y b) son incorrectas."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DA37",
+            texto: "37. Respecto a la ley, el Reglamento constituye una norma:",
+            opciones: [
+                "a) Prioritaria.",
+                "b) Superior.",
+                "c) Igualitaria.",
+                "d) Complementaria."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DA38",
+            texto: "38. ¿Cuál de las diferencias entre el Reglamento y los actos administrativos generales no se ajusta a la realidad?",
+            opciones: [
+                "a) El Reglamento vincula como fuente del Derecho de la Administración, pero no los actos administrativos, aunque sean generales.",
+                "b) La sanción de ilegalidad de un acto administrativo es siempre la anulabilidad, mientras que la del Reglamento es, por lo general, la nulidad.",
+                "c) La potestad de dictar actos administrativos corresponde a todo órgano de la Administración, pero no así la potestad reglamentaria, que corresponde solo a quienes la tienen atribuida expresamente.",
+                "d) El Reglamento se impugna normalmente por unos cauces procesales distintos que los del acto administrativo."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DA39",
+            texto: "39. No existen Reglamentos:",
+            opciones: [
+                "a) Estatales.",
+                "b) Autonómicos.",
+                "c) Discrecionales.",
+                "d) Institucionales."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DA40",
+            texto: "40. Dentro de los Reglamentos estatales, estos no pueden exteriorizarse mediante:",
+            opciones: [
+                "a) Decreto legislativo.",
+                "b) Órdenes ministeriales.",
+                "c) Reglamentos o circulares.",
+                "d) Real decreto."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DA41",
+            texto: "41. ¿Qué denominación tienen los Reglamentos que se dictan para desarrollar y ejecutar el contenido de una ley?",
+            opciones: [
+                "a) Autonómicos.",
+                "b) Independientes.",
+                "c) Ejecutivos.",
+                "d) De necesidad."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DA42",
+            texto: "42. ¿Cómo se llaman los Reglamentos que regulan materias en las que la ley formal no puede entrar por haber sido objeto de reserva reglamentaria?",
+            opciones: [
+                "a) Autónomos.",
+                "b) Independientes.",
+                "c) Ejecutivos.",
+                "d) De necesidad."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DA43",
+            texto: "43. Aquellos Reglamentos que se dirigen a personas vinculadas a la Administración en virtud de un título específico, como pueden ser los funcionarios o los concesionarios de servicios públicos, ¿qué denominación reciben?",
+            opciones: [
+                "a) De organización.",
+                "b) De necesidad.",
+                "c) De relación.",
+                "d) Independientes."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DA44",
+            texto: "44. Las ordenanzas municipales:",
+            opciones: [
+                "a) Tienen rango de ley.",
+                "b) No se pueden impugnar ante la jurisdicción contencioso-administrativa.",
+                "c) Las aprueba el alcalde o la alcaldesa.",
+                "d) Tienen rango de reglamento."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DA45",
+            texto: "45. La administración podrá dictar disposiciones contrarias a la ley:",
+            opciones: [
+                "a) Si se respeta la jerarquía de fuentes.",
+                "b) En ningún caso.",
+                "c) Solo en caso de urgente necesidad.",
+                "d) Cuando se hallaren disueltas las Cortes."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DA46",
+            texto: "46. El destinatario de una ley de armonización:",
+            opciones: [
+                "a) CCAA.",
+                "b) Corporaciones locales.",
+                "c) Gobierno.",
+                "d) Senado."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DA47",
+            texto: "47. Los principios generales del derecho se manifiestan por medio de:",
+            opciones: [
+                "a) Los usos jurídicos.",
+                "b) La costumbre.",
+                "c) La práctica aplicada al derecho, la jurisprudencia y la doctrina.",
+                "d) Los principios de legalidad y buena fe."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DA48",
+            texto: "48. Según el Código Civil, la costumbre solo se regirá por ley:",
+            opciones: [
+                "a) Cuando no sea contraria a la moral.",
+                "b) Cuando no resulte contraria al orden público.",
+                "c) Cuando resulte probada.",
+                "d) Todas son correctas."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DA49",
+            texto: "49. Según el Código Civil, la costumbre solo se regirá por:",
+            opciones: [
+                "a) En defecto de la ley aplicable.",
+                "b) En defecto de ley o reglamento aplicable.",
+                "c) En defecto de cualquier otra norma aplicable.",
+                "d) En defecto de analogía aplicable."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DA50",
+            texto: "50. Indique la respuesta falsa:",
+            opciones: [
+                "a) Las Leyes Orgánicas pueden aprobarse en Pleno.",
+                "b) Las Leyes Orgánicas pueden aprobarlas en Comisión.",
+                "c) Las leyes ordinarias pueden aprobarlas en Pleno o Comisión.",
+                "d) Ninguna ley puede ser aprobada por el Gobierno."
+            ],
+            correcta: "b"
+        },
+        {
+            id: "DA51",
+            texto: "51. Si se paga la denuncia voluntariamente en el acto de entrega de la misma, ¿se cumplirá (finalizará) el procedimiento sancionador?",
+            opciones: [
+                "a) Sí.",
+                "b) No, el procedimiento debe continuar hasta la resolución del instructor.",
+                "c) No, el pago solo detiene los intereses de demora.",
+                "d) Solo si la infracción es calificada como leve."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DA52",
+            texto: "52. El silencio administrativo se produce:",
+            opciones: [
+                "a) Cuando la Administración dicta una resolución pero no la publica.",
+                "b) Cuando el interesado desiste del procedimiento de forma verbal.",
+                "c) Cuando no se ha notificado la resolución dentro del plazo máximo establecido.",
+                "d) Cuando el órgano competente se declara incompetente."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DA53",
+            texto: "53. Según el artículo 1.2 del Código Civil, carecerán de validez las disposiciones que contradigan:",
+            opciones: [
+                "a) La costumbre del lugar.",
+                "b) Los principios generales del derecho.",
+                "c) Otras de rango superior.",
+                "d) Las normas de derecho internacional no ratificadas."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DA54",
+            texto: "54. En caso de procedimientos iniciados de oficio de los que pudieran derivarse el reconocimiento o, en su caso, la constitución de derechos u otras situaciones jurídicas individuales, el vencimiento del plazo máximo establecido sin que se haya dictado y notificado resolución expresa, producirá que:",
+            opciones: [
+                "a) Los interesados puedan entender estimadas sus pretensiones por silencio positivo.",
+                "b) Los interesados puedan entender desestimadas sus pretensiones por silencio administrativo.",
+                "c) Se produzca la caducidad inmediata del procedimiento y el archivo de las actuaciones.",
+                "d) Se interrumpa el plazo de prescripción de la infracción."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DA55",
+            texto: "55. Según el Código Civil, los principios generales del derecho se aplicarán:",
+            opciones: [
+                "a) Siempre de forma preferente a la ley escrita.",
+                "b) Únicamente cuando las partes así lo acuerden en el proceso.",
+                "c) En defecto de ley o costumbre, sin perjuicio de su carácter informador del ordenamiento jurídico.",
+                "d) Solo cuando exista una laguna legal reconocida por el Tribunal Supremo."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DA56",
+            texto: "56. Como regla general, en los procedimientos iniciados a solicitud del interesado, el vencimiento del plazo máximo sin haberse notificado resolución expresa, legitima al interesado para entenderla:",
+            opciones: [
+                "a) Estimada por silencio administrativo.",
+                "b) Desestimada por silencio administrativo.",
+                "c) Caducada, procediéndose al archivo de las actuaciones.",
+                "d) Suspendida hasta que se produzca la notificación efectiva."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "DA57",
+            texto: "57. El órgano administrativo que inicie o tramite un procedimiento, podrá disponer su acumulación a otros con los que guarde íntima conexión. Contra dicho acuerdo de acumulación:",
+            opciones: [
+                "a) Procederá recurso de alzada.",
+                "b) Procederá recurso de reposición.",
+                "c) No procederá recurso alguno.",
+                "d) Procederá recurso extraordinario de revisión."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DA58",
+            texto: "58. Los actos necesarios para la determinación, conocimiento y comprobación de los datos en virtud de los cuales deba pronunciarse la resolución se denominan:",
+            opciones: [
+                "a) Actos de iniciación.",
+                "b) Actos de ordenación.",
+                "c) Actos de instrucción.",
+                "d) Actos de finalización."
+            ],
+            correcta: "c"
+        },
+        {
+            id: "DA59",
+            texto: "59. En el caso de que paguemos una denuncia acogiéndonos al descuento por pago voluntario, pero no estemos de acuerdo con la sanción impuesta:",
+            opciones: [
+                "a) Podemos interponer recurso de alzada en vía administrativa.",
+                "b) Podemos presentar alegaciones ante el mismo órgano que sancionó.",
+                "c) Se puede interponer recurso ante la jurisdicción contencioso-administrativa.",
+                "d) No se puede recurrir de ninguna forma al haber aceptado la responsabilidad."
+            ],
+            correcta: "d"
+        },
+        {
+            id: "DA60",
+            texto: "60. ¿Quién es el órgano competente para incoar (iniciar) un procedimiento disciplinario contra los funcionarios de la Policía Local?",
+            opciones: [
+                "a) El Alcalde.",
+                "b) El Concejal de Seguridad Ciudadana.",
+                "c) El Jefe del Cuerpo.",
+                "d) El Pleno del Ayuntamiento."
+            ],
+            correcta: "a"
+        }
+    ];
+
+    // -------------------------------
+    //  LÓGICA DE LA APLICACIÓN
+    // -------------------------------
+    const totalPreg = preguntas.length;
+    let respuestasUsuario = {};
+
+    // Inicializa respuestas a null
+    function inicializarRespuestas() {
+        preguntas.forEach(p => respuestasUsuario[p.id] = null);
+    }
+    inicializarRespuestas();
+
+    // Renderiza todas las preguntas en el DOM
+    function renderPreguntas() {
+        const contenedor = document.getElementById('listaPreguntas');
+        contenedor.innerHTML = '';
+
+        preguntas.forEach((p, idx) => {
+            const divQ = document.createElement('div');
+            divQ.className = 'question-box';
+
+            // Cabecera con número
+            const header = document.createElement('div');
+            header.className = 'q-header';
+            header.innerHTML = `<span class="q-num">${idx+1}</span>
+                                <span class="q-text">${p.texto}</span>`;
+            divQ.appendChild(header);
+
+            // Opciones
+            const opcionesDiv = document.createElement('div');
+            opcionesDiv.className = 'opciones';
+
+            p.opciones.forEach((opt, optIndex) => {
+                const letra = String.fromCharCode(97 + optIndex);
+                const optDiv = document.createElement('div');
+                optDiv.className = 'opcion';
+                optDiv.id = `opc-${p.id}-${letra}`;
+
+                const label = document.createElement('label');
+                label.style.display = 'flex';
+                label.style.width = '100%';
+                label.style.alignItems = 'flex-start';
+
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = p.id;
+                radio.value = letra;
+                radio.dataset.preguntaId = p.id;
+
+                const spanOpt = document.createElement('span');
+                spanOpt.className = 'option-text';
+                spanOpt.innerText = opt;
+
+                label.appendChild(radio);
+                label.appendChild(spanOpt);
+                optDiv.appendChild(label);
+                opcionesDiv.appendChild(optDiv);
+            });
+            divQ.appendChild(opcionesDiv);
+            contenedor.appendChild(divQ);
+        });
+    }
+
+    // Actualiza barra de progreso
+    function actualizarProgreso() {
+        let contestadas = Object.values(respuestasUsuario).filter(r => r !== null).length;
+        let porcent = (contestadas / totalPreg) * 100;
+        document.getElementById('respondidas').innerText = contestadas;
+        document.getElementById('porcentaje').innerText = Math.round(porcent) + '%';
+        document.getElementById('barraProgreso').style.width = porcent + '%';
+    }
+
+    // Escucha cambios en los radios
+    function escucharRadios() {
+        document.addEventListener('change', function(e) {
+            if (e.target.type === 'radio') {
+                const pregId = e.target.dataset.preguntaId;
+                const valor = e.target.value;
+                respuestasUsuario[pregId] = valor;
+
+                document.querySelectorAll(`input[name="${pregId}"]`).forEach(input => {
+                    const padre = input.closest('.opcion');
+                    if (padre) padre.classList.remove('selected');
+                });
+                const opcionSel = e.target.closest('.opcion');
+                if (opcionSel) opcionSel.classList.add('selected');
+
+                actualizarProgreso();
+            }
+        });
+    }
+
+    // Corregir: calcula aciertos
+    function corregirExamen() {
+        let aciertos = 0, fallos = 0, nulas = 0;
+        preguntas.forEach(p => {
+            const userResp = respuestasUsuario[p.id];
+            if (!userResp) nulas++;
+            else if (userResp === p.correcta) aciertos++;
+            else fallos++;
+        });
+        return { aciertos, fallos, nulas };
+    }
+
+    // Muestra resultados y revisión detallada
+    function mostrarResultados() {
+        const res = corregirExamen();
+        document.getElementById('aciertosNum').innerText = res.aciertos;
+        document.getElementById('panelResultados').style.display = 'block';
+
+        let htmlRevision = '<h3 style="margin-bottom:16px;color:#1e4a3b;">📋 REVISIÓN DETALLADA</h3>';
+        preguntas.forEach((p, idx) => {
+            const user = respuestasUsuario[p.id];
+            const esCorrecto = user === p.correcta;
+            let claseEstado = 'review-unanswered';
+            let textoEstado = '⏳ Sin responder';
+            if (user) {
+                if (esCorrecto) { claseEstado = 'review-correct'; textoEstado = '✅ Correcta'; }
+                else { claseEstado = 'review-incorrect'; textoEstado = '❌ Incorrecta'; }
+            }
+            const idxCorrecta = p.correcta.charCodeAt(0) - 97;
+            const textCorrecto = p.opciones[idxCorrecta] || '';
+
+            let textUsuario = 'No respondida';
+            if (user) {
+                const idxUser = user.charCodeAt(0) - 97;
+                textUsuario = p.opciones[idxUser] || user;
+            }
+
+            htmlRevision += `<div class="review-item ${claseEstado}">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap;">
+                    <strong style="font-size:1.05rem;">${idx+1}. ${p.texto}</strong>
+                    <span style="font-weight:700;">${textoEstado}</span>
+                </div>
+                <div style="margin-top:12px; padding-left:6px;">
+                    <div><span style="font-weight:600;">Tu respuesta:</span> ${textUsuario}</div>
+                    <div><span style="font-weight:600; color:#2e7d5e;">Correcta:</span> ${textCorrecto}</div>
+                </div>
+            </div>`;
+        });
+        document.getElementById('revisionHTML').innerHTML = htmlRevision;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Reiniciar todo
+    function reiniciarExamen() {
+        inicializarRespuestas();
+        document.querySelectorAll('input[type="radio"]').forEach(r => {
+            r.checked = false;
+            const optPadre = r.closest('.opcion');
+            if (optPadre) optPadre.classList.remove('selected');
+        });
+        document.getElementById('panelResultados').style.display = 'none';
+        actualizarProgreso();
+    }
+
+    // Modo revisión
+    function modoRevision() {
+        mostrarResultados();
+    }
+
+    // INICIALIZAR
+    function iniciarApp() {
+        renderPreguntas();
+        escucharRadios();
+        actualizarProgreso();
+
+        document.getElementById('btnCorregir').addEventListener('click', mostrarResultados);
+        document.getElementById('btnReiniciar').addEventListener('click', reiniciarExamen);
+        document.getElementById('btnRevisar').addEventListener('click', modoRevision);
+    }
+
+    window.addEventListener('DOMContentLoaded', iniciarApp);
+</script>
+</body>
+</html>
